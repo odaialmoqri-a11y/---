@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مياه جَبأ - مياه طبيعية نقية</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="ad-banner" id="adBanner" style="display: none;">
+        <div class="ad-banner-container">
+            <div class="ad-banner-content">
+                <div class="ad-marquee" id="adMarquee">
+                    <span class="ad-text" id="adText">✨ خصم خاص على طلبات الجملة - تواصل معنا الآن! ✨</span>
+                </div>
+            </div>
+            <button class="ad-close" onclick="closeAdBanner()">×</button>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" stroke="#0066B3" stroke-width="3" fill="none"/><path d="M30 15 C20 25,15 35,30 45 C45 35,40 25,30 15" fill="#0066B3"/><circle cx="30" cy="30" r="8" fill="#00A3E0"/></svg>
+                <span>مياه جَبأ</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#about">عن جَبأ</a></li>
+                <li><a href="#features">المميزات</a></li>
+                <li><a href="#properties">الخصائص</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+                <li><a href="#" onclick="openAdminPanel(event)">🔐 لوحة التحكم</a></li>
+            </ul>
+            <button class="menu-toggle"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-slideshow" id="heroSlideshow"></div>
+        <div class="hero-overlay"></div>
+        <div class="slide-indicators" id="slideIndicators"></div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1 id="heroTitle">مياه جَبأ</h1>
+                <p class="tagline" id="heroTagline">نقاء يروي الحياة... وتوازن تثق به</p>
+                <p class="subtitle" id="heroSubtitle">ماء نقي بمعايير دقيقة، بتوازن معدني مثالي يمنحك الطعم العذب والفائدة الصحية في كل قطرة.</p>
+            </div>
+            <div class="hero-buttons">
+                <a href="#features" class="btn btn-primary">اكتشف منتجاتنا</a>
+                <a href="#contact" class="btn btn-secondary">تواصل معنا</a>
+            </div>
+        </div>
+        <div class="scroll-indicator"><svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7" stroke="#fff" stroke-width="2"/></svg></div>
+    </section>
+
+    <section id="about" class="about section">
+        <div class="container">
+            <div class="section-header"><span class="section-badge">تعرف علينا</span><h2>لماذا مياه جَبأ؟</h2></div>
+            <div class="about-content">
+                <div class="about-text">
+                    <div class="about-buttons">
+                        <a href="https://wa.me/967778472929" class="btn btn-whatsapp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> واتساب</a>
+                        <a href="tel:+967778472929" class="btn btn-call"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.1 0-16.5-7.4-16.5-17 0-5.8 3.4-10.9 8.4-13.4.39-.27.54-.76.35-1.17l-2.2-2.2c-.24-.24-.71-.24-1.02 0-2.97 2.65-4.98 6.23-5.53 9.77v.23c0 .55.45 1 1 1h3.5c.55 0 1 .45 1 1 0 1.25-.2 2.5-.8 3.5-.17.27-.07.63.25.8l.23.23c.39.39 1.02.39 1.41 0l2.2-2.2c.66-.66 1.14-1.48 1.4-2.43.11-.39.49-.65.93-.65h.13c.55 0 1 .45 1 1v.18c0 .4-.16.77-.46 1.03l-.07.07c-.59.59-1.37.92-2.21.92H6.62z"/></svg> اتصال</a>
+                    </div>
+                </div>
+                <div class="about-image"><div class="image-slideshow" id="aboutSlideshow"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features section">
+        <div class="features-container">
+            <div class="section-header"><span class="section-badge">المميزات</span><h2>لماذا تختار جَبأ؟</h2><p class="section-subtitle" id="featuresSubtitle">ليست مجرد ماء، بل تركيبة صحية متكاملة</p></div>
+            <div id="featuresSlides"></div>
+            <div class="features-controls"><button class="feature-nav-btn" onclick="prevFeatureSlide()">❮</button><div class="feature-indicators" id="featureIndicators"></div><button class="feature-nav-btn" onclick="nextFeatureSlide()">❯</button></div>
+        </div>
+    </section>
+
+    <section id="properties" class="properties section">
+        <div class="properties-container">
+            <div id="propertiesSlides"></div>
+            <div class="properties-controls"><button class="prop-nav-btn" onclick="prevPropSlide()">❮</button><div class="prop-indicators" id="propIndicators"></div><button class="prop-nav-btn" onclick="nextPropSlide()">❯</button></div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact section">
+        <div class="container">
+            <div class="section-header"><span class="section-badge">تواصل معنا</span><h2>نحن هنا لخدمتك</h2></div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-item"><div class="info-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.1 0-16.5-7.4-16.5-17 0-5.8 3.4-10.9 8.4-13.4.39-.27.54-.76.35-1.17l-2.2-2.2c-.24-.24-.71-.24-1.02 0-2.97 2.65-4.98 6.23-5.53 9.77v.23c0 .55.45 1 1 1h3.5c.55 0 1 .45 1 1 0 1.25-.2 2.5-.8 3.5-.17.27-.07.63.25.8l.23.23c.39.39 1.02.39 1.41 0l2.2-2.2c.66-.66 1.14-1.48 1.4-2.43.11-.39.49-.65.93-.65h.13c.55 0 1 .45 1 1v.18c0 .4-.16.77-.46 1.03l-.07.07c-.59.59-1.37.92-2.21.92H6.62z"/></svg></div><div class="info-text"><h3>الاتصال</h3><p id="phone1Display">+967 778472929</p><p id="phone2Display">+967 733961976</p></div></div>
+                    <div class="info-item"><div class="info-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div><div class="info-text"><h3>واتساب</h3><p id="whatsappDisplay">+967 778472929</p></div></div>
+                    <div class="info-item"><div class="info-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06c0 4.4 2.9 8.14 6.9 9.46.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.8.61-3.4-1.35-3.4-1.35-.46-1.17-1.12-1.48-1.12-1.48-.91-.62.07-.61.07-.61 1.01.07 1.54 1.04 1.54 1.04.9 1.54 2.36 1.1 2.94.84.09-.66.35-1.11.64-1.36-2.24-.25-4.6-1.12-4.6-4.98 0-1.1.39-2 .99-2.71-.1-.26-.44-1.29.09-2.68 0 0 .81-.26 2.66.99.77-.22 1.6-.33 2.42-.33.82 0 1.65.11 2.42.33 1.85-1.25 2.66-.99 2.66-.99.53 1.39.19 2.42.09 2.68.6.71.99 1.61.99 2.71 0 3.87-2.36 4.73-4.62 4.98.36.31.68.93.68 1.87 0 1.35-.01 2.44-.01 2.77 0 .26.18.57.69.48 4-1.32 6.9-5.06 6.9-9.46 0-5.53-4.5-10.02-10-10.02z"/></svg></div><div class="info-text"><h3>📍 موقعنا</h3><p><a href="https://maps.app.goo.gl/1rmPEPMEH2G99Go49" target="_blank">شاهد الموقع على الخريطة</a></p></div></div>
+                    <div class="info-item"><div class="info-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg></div><div class="info-text"><h3>فيسبوك</h3><p><a href="https://www.facebook.com/share/1Fk1iv965N/" target="_blank">تابعنا على فيسبوك</a></p></div></div>
+                    <div class="info-item"><div class="info-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.28-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.28.059 1.689.073 4.948.073 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.28-.059-1.69-.073-4.949-.073zM12 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162z"/></svg></div><div class="info-text"><h3>إنستغرام</h3><p><a href="https://www.instagram.com/__jaba_water" target="_blank">تابعنا على إنستغرام</a></p></div></div>
+                </div>
+                <div class="contact-image"><div class="image-slideshow" id="contactSlideshow"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 مياه جَبأ - جميع الحقوق محفوظة</p>
+            <p style="font-size:0.85rem; margin-top:10px;">تصميم وبرمجة <strong>مكتب تقنية الجند</strong> 📞 <a href="tel:+967730450069">730450069</a></p>
+        </div>
+    </footer>
+
+    <!-- Admin Panel -->
+    <div class="admin-modal" id="adminModal" style="display:none;">
+        <div class="admin-panel">
+            <div class="admin-header"><h2>🔐 لوحة التحكم</h2><button class="close-btn" onclick="closeAdminPanel()">×</button></div>
+            <div class="admin-tabs">
+                <button class="tab-btn active" onclick="switchTab('general')">عام</button>
+                <button class="tab-btn" onclick="switchTab('images')">الصور</button>
+                <button class="tab-btn" onclick="switchTab('features')">المميزات</button>
+                <button class="tab-btn" onclick="switchTab('properties')">الخصائص</button>
+                <button class="tab-btn" onclick="switchTab('ads')">الإعلانات</button>
+                <button class="tab-btn" onclick="switchTab('backup')">النسخ الاحتياطية</button>
+            </div>
+            <div class="admin-content">
+                <div class="tab-content active" id="tab-general">
+                    <h3>إعدادات عامة</h3>
+                    <div class="form-group"><label>عنوان البطل:</label><input type="text" id="heroTitle"></div>
+                    <div class="form-group"><label>الشعار:</label><input type="text" id="heroTagline"></div>
+                    <div class="form-group"><label>الوصف الفرعي:</label><textarea id="heroSubtitle" rows="3"></textarea></div>
+                    <div class="form-group"><label>وصف المميزات:</label><textarea id="featuresSubtitle" rows="2"></textarea></div>
+                    <div class="form-group"><label>رقم الواتساب:</label><input type="text" id="whatsappNumber"></div>
+                    <div class="form-group"><label>رقم الهاتف الأول:</label><input type="text" id="phone1"></div>
+                    <div class="form-group"><label>رقم الهاتف الثاني:</label><input type="text" id="phone2"></div>
+                    <button class="btn btn-primary" onclick="saveGeneralSettings()">💾 حفظ</button>
+                </div>
+                <div class="tab-content" id="tab-images">
+                    <h3>إدارة الصور</h3>
+                    <div class="image-manager">
+                        <div class="image-upload"><label>صور الهيرو:</label><input type="file" multiple accept="image/*" onchange="handleImageUpload(event, 'hero')"><div id="heroImagesList" class="images-grid"></div></div>
+                        <div class="image-upload"><label>صور عن جَبأ:</label><input type="file" multiple accept="image/*" onchange="handleImageUpload(event, 'about')"><div id="aboutImagesList" class="images-grid"></div></div>
+                        <div class="image-upload"><label>صور التواصل:</label><input type="file" multiple accept="image/*" onchange="handleImageUpload(event, 'contact')"><div id="contactImagesList" class="images-grid"></div></div>
+                        <div class="form-group"><label>سرعة الانتقال:</label><input type="number" id="slideshowInterval" value="5000" min="1000" step="500"></div>
+                        <div class="image-controls"><label><input type="checkbox" class="show-image-checkbox" data-section="hero" checked> إظهار صور الهيرو</label><label><input type="checkbox" class="show-image-checkbox" data-section="about"> إظهار صور عن جَبأ</label><label><input type="checkbox" class="overlay-text-checkbox" data-section="about"> إضافة نص</label><label><input type="checkbox" class="show-image-checkbox" data-section="contact"> إظهار صور التواصل</label><label><input type="checkbox" class="overlay-text-checkbox" data-section="contact"> إضافة نص</label></div>
+                        <button class="btn btn-primary" onclick="saveImageSettings()">💾 حفظ إعدادات الصور</button>
+                    </div>
+                </div>
+                <div class="tab-content" id="tab-features">
+                    <h3>إدارة المميزات</h3>
+                    <div class="properties-editor"><div id="featuresEditorContainer"></div><button class="btn btn-secondary" onclick="addFeatureSlide()">+ إضافة مميزة</button><button class="btn btn-primary" onclick="saveFeatures()">💾 حفظ المميزات</button></div>
+                </div>
+                <div class="tab-content" id="tab-properties">
+                    <h3>خصائص الماء</h3>
+                    <div class="properties-editor"><div id="propertiesEditorContainer"></div><button class="btn btn-secondary" onclick="addPropertySlide()">+ إضافة شريحة</button><button class="btn btn-primary" onclick="saveProperties()">💾 حفظ الخصائص</button></div>
+                </div>
+                <div class="tab-content" id="tab-ads">
+                    <h3>الإعلانات</h3>
+                    <div class="form-group"><label><input type="checkbox" id="enableAds" onchange="updateAdsSettings()"> تفعيل الإعلان</label></div>
+                    <div class="form-group"><label>نص الإعلان:</label><textarea id="adText" rows="2"></textarea></div>
+                    <div class="form-group"><label>لون الخلفية:</label><input type="text" id="adBgColor"></div>
+                    <div class="form-group"><label>سرعة الحركة:</label><input type="number" id="adSpeed" value="15" min="5" max="30"></div>
+                    <button class="btn btn-primary" onclick="saveAdsSettings()">💾 حفظ الإعلانات</button>
+                </div>
+                <div class="tab-content" id="tab-backup">
+                    <h3>النسخ الاحتياطية</h3>
+                    <div class="backup-controls"><button class="btn btn-primary" onclick="createBackupNow()">📦 إنشاء نسخة</button><button class="btn btn-secondary" onclick="exportDataAsJSON()">📤 تصدير</button><label class="btn btn-secondary" style="cursor:pointer;">📥 استيراد<input type="file" accept=".json" onchange="handleImport(event)" style="display:none;"></label></div>
+                    <div id="backupsList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="imageLabelModal" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.8); z-index:10000; align-items:center; justify-content:center;">
+        <div style="background:white; padding:30px; border-radius:16px; width:90%; max-width:400px; text-align:center;">
+            <h3>✏️ أدخل نص الصورة</h3>
+            <input type="text" id="imageLabelInput" placeholder="مثال: ينابيع جَبأ" style="width:100%; padding:12px; margin:15px 0; border-radius:8px; border:1px solid #ddd;">
+            <div style="display:flex; gap:10px;"><button id="saveLabelBtn" class="btn btn-primary">💾 حفظ</button><button id="cancelLabelBtn" class="btn btn-secondary">❌ إلغاء</button></div>
+        </div>
+    </div>
+
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
